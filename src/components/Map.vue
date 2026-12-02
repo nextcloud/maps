@@ -418,6 +418,13 @@ watch(() => mapInstance.isLoaded, (loaded) => {
 			map.on('sourcedata', onSourceData)
 		}
 	}
+	// remember the map position, same format as the pre-MapLibre port ('north;south;east;west')
+	map.on('moveend', () => {
+		const b = map.getBounds()
+		optionsController.saveOptionValues({
+			mapBounds: b.getNorth() + ';' + b.getSouth() + ';' + b.getEast() + ';' + b.getWest(),
+		})
+	})
 })
 
 // The source id of every layer that owns its own click handling for markers/lines, so a

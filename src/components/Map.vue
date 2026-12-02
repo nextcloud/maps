@@ -134,6 +134,12 @@
 						<TerrainIcon :size="18" />
 					</button>
 					<button type="button"
+						:class="{ active: globeEnabled }"
+						:title="t('maps', 'Globe')"
+						@click="toggleGlobe">
+						<GlobeModel :size="18" />
+					</button>
+					<button type="button"
 						:class="{ active: showRouting }"
 						:title="t('maps', 'Find directions')"
 						@click="showRouting = !showRouting">
@@ -173,6 +179,7 @@ import {
 import 'maplibre-gl/dist/maplibre-gl.css'
 import 'vue-maplibre-gl/dist/vue-maplibre-gl.css'
 import Earth from 'vue-material-design-icons/Earth.vue'
+import GlobeModel from 'vue-material-design-icons/GlobeModel.vue'
 import Satellite from 'vue-material-design-icons/Satellite.vue'
 import TerrainIcon from 'vue-material-design-icons/Terrain.vue'
 import Directions from 'vue-material-design-icons/Directions.vue'
@@ -502,6 +509,13 @@ function onMapContextMenu(wrapper: { event: MapMouseEvent }) {
 function toggleTerrain() {
 	terrainEnabled.value = !terrainEnabled.value
 	mapInstance.map?.setTerrain(terrainEnabled.value ? { source: TERRAIN_SOURCE_ID, exaggeration: 1.5 } : null)
+}
+
+const globeEnabled = ref(false)
+
+function toggleGlobe() {
+	globeEnabled.value = !globeEnabled.value
+	mapInstance.map?.setProjection({ type: globeEnabled.value ? 'globe' : 'mercator' })
 }
 
 /**

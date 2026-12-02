@@ -392,7 +392,7 @@ const initialBounds = computed<LngLatBoundsLike | undefined>(() => {
 // The map state's `map` property is set as soon as the MapLibre map object is created,
 // before the style loads: registering the handler here catches the first style.load, so
 // the globe is active from the first paint. Every style load resets the projection to the
-// style's own default (mercator), so the handler also covers base style switches.
+// style's own default (mercator) and drops the terrain, so the handler re-applies both.
 watch(() => mapInstance.map, (map) => {
 	if (!map) {
 		return
@@ -401,8 +401,31 @@ watch(() => mapInstance.map, (map) => {
 		if (globeEnabled.value) {
 			map.setProjection({ type: 'globe' })
 		}
+		if (terrainEnabled.value) {
+			applyTerrain(map)
+		}
 	})
 })
+
+/**
+ * Terrain state is dropped by every style load, and the DEM source it depends on is
+ * re-registered asynchronously around the same time by MglRasterDemSource.
+ */
+function applyTerrain(map: NonNullable<typeof mapInstance.map>) {
+	const apply = () => map.setTerrain({ source: TERRAIN_SOURCE_ID, exaggeration: 1.5 })
+	if (map.getSource(TERRAIN_SOURCE_ID)) {
+		apply()
+	} else {
+		const onSourceData = (e: MapSourceDataEvent) => {
+			if (e.sourceId !== TERRAIN_SOURCE_ID) {
+				return
+			}
+			map.off('sourcedata', onSourceData)
+			apply()
+		}
+		map.on('sourcedata', onSourceData)
+	}
+}
 
 watch(() => mapInstance.isLoaded, (loaded) => {
 	if (!loaded) {
@@ -411,22 +434,6 @@ watch(() => mapInstance.isLoaded, (loaded) => {
 	const map = mapInstance.map
 	if (!map) {
 		return
-	}
-	if (terrainEnabled.value) {
-		// MglRasterDemSource registers its source asynchronously after the load event
-		const applyTerrain = () => map.setTerrain({ source: TERRAIN_SOURCE_ID, exaggeration: 1.5 })
-		if (map.getSource(TERRAIN_SOURCE_ID)) {
-			applyTerrain()
-		} else {
-			const onSourceData = (e: MapSourceDataEvent) => {
-				if (e.sourceId !== TERRAIN_SOURCE_ID) {
-					return
-				}
-				map.off('sourcedata', onSourceData)
-				applyTerrain()
-			}
-			map.on('sourcedata', onSourceData)
-		}
 	}
 	// remember the map position, same format as the pre-MapLibre port ('north;south;east;west')
 	map.on('moveend', () => {

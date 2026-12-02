@@ -11,6 +11,7 @@
 			:zoom="2"
 			:min-zoom="2"
 			:max-zoom="19"
+			:bounds="initialBounds"
 			@map:click="onMapClick"
 			@map:contextmenu="onMapContextMenu">
 			<MglRasterDemSource :source-id="TERRAIN_SOURCE_ID"
@@ -395,9 +396,6 @@ watch(() => mapInstance.isLoaded, (loaded) => {
 	const map = mapInstance.map
 	if (!map) {
 		return
-	}
-	if (initialBounds.value) {
-		map.fitBounds(initialBounds.value, { animate: false })
 	}
 	if (globeEnabled.value) {
 		map.setProjection({ type: 'globe' })

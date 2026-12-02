@@ -639,14 +639,24 @@ defineExpose({ fitBounds, zoomOnTrack, zoomOnDevice, zoomOnPhotoSuggestion, disp
 	display: flex;
 	flex-direction: column;
 	background-color: var(--color-main-background);
+	// Match the control group's rounding and clip the button hover/active backgrounds to
+	// it: core's larger button radius would otherwise let the map show through at the
+	// corners when a button is highlighted
+	border-radius: var(--border-radius-small);
+	overflow: hidden;
 
+	// Same size as the native navigation controls (zoom, tilt, geolocate) so the
+	// stacked controls align; core's button margin and min-height would skew them.
+	// Square buttons like the native ones: the container's rounding clips them
 	button {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 29px;
-		height: 29px;
+		width: 40px;
+		height: 40px;
+		margin: 0;
 		border: 0;
+		border-radius: 0;
 		background-color: transparent;
 		color: var(--color-main-text);
 		cursor: pointer;

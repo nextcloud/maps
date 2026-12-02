@@ -80,6 +80,7 @@
    the .maplibregl-map prefix wins the cascade and themes them with Nextcloud variables. */
 .maplibregl-map .maplibregl-ctrl-group {
     background-color: var(--color-main-background);
+    border-radius: var(--border-radius-small);
 }
 .maplibregl-ctrl-group button, .maplibregl-ctrl-group button:hover {
     background-color: var(--color-main-background);
@@ -104,6 +105,19 @@
 /* MapLibre separates the stacked buttons with a hardcoded light line; follow the theme */
 .maplibregl-map .maplibregl-ctrl-group button + button {
     border-top-color: var(--color-border-dark);
+}
+/* Size the native navigation controls (zoom, tilt, geolocate) ourselves so their size
+   does not depend on other apps' stylesheets, and so they align with the custom
+   style-switch buttons. */
+.maplibregl-map .maplibregl-ctrl-group:has(> button > .maplibregl-ctrl-icon) button {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+}
+/* Core restyles plain buttons on hover with a light border (its selector outranks any
+   normal override), keep the control buttons' hover to the subtle background change */
+.maplibregl-map .maplibregl-ctrl-group button:hover {
+    border-color: transparent !important;
 }
 .maplibregl-popup-content h2, .maplibregl-popup-content h3 {
     margin-bottom: 0px;

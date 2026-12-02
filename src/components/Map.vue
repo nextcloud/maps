@@ -389,6 +389,21 @@ const initialBounds = computed<LngLatBoundsLike | undefined>(() => {
 	return [[west, south], [east, north]]
 })
 
+// The map state's `map` property is set as soon as the MapLibre map object is created,
+// before the style loads: registering the handler here catches the first style.load, so
+// the globe is active from the first paint. Every style load resets the projection to the
+// style's own default (mercator), so the handler also covers base style switches.
+watch(() => mapInstance.map, (map) => {
+	if (!map) {
+		return
+	}
+	map.on('style.load', () => {
+		if (globeEnabled.value) {
+			map.setProjection({ type: 'globe' })
+		}
+	})
+})
+
 watch(() => mapInstance.isLoaded, (loaded) => {
 	if (!loaded) {
 		return
@@ -396,9 +411,6 @@ watch(() => mapInstance.isLoaded, (loaded) => {
 	const map = mapInstance.map
 	if (!map) {
 		return
-	}
-	if (globeEnabled.value) {
-		map.setProjection({ type: 'globe' })
 	}
 	if (terrainEnabled.value) {
 		// MglRasterDemSource registers its source asynchronously after the load event

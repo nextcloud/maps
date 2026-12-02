@@ -661,8 +661,10 @@ defineExpose({ fitBounds, zoomOnTrack, zoomOnDevice, zoomOnPhotoSuggestion, disp
 		color: var(--color-main-text);
 		cursor: pointer;
 
-		&.active {
-			background-color: var(--color-background-hover);
+		&.active,
+		&.active:hover {
+			background-color: var(--color-primary-element-light);
+			color: var(--color-primary-element-light-text);
 		}
 
 		&:hover {

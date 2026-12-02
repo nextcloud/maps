@@ -163,7 +163,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LngLatBoundsLike, MapMouseEvent, Point } from 'maplibre-gl'
+import type { LngLatBoundsLike, MapMouseEvent, MapSourceDataEvent, Point } from 'maplibre-gl'
 import { Popup } from 'maplibre-gl'
 import { translate as t } from '@nextcloud/l10n'
 import { computed, ref, watch } from 'vue'
@@ -219,6 +219,10 @@ const props = withDefaults(defineProps<{
 	mapBoundsProp?: number[][]
 	/** The persisted base style choice - a BaseStyleId, or another stored tile layer id. */
 	activeLayerIdProp?: string
+	/** The persisted terrain toggle state. */
+	terrainEnabledProp?: boolean
+	/** The persisted globe toggle state. */
+	globeEnabledProp?: boolean
 	state?: string
 	favorites?: Record<string, Favorite>
 	favoriteCategories?: Record<string, FavoriteCategory>
@@ -251,6 +255,8 @@ const props = withDefaults(defineProps<{
 }>(), {
 	mapBoundsProp: () => [],
 	activeLayerIdProp: '',
+	terrainEnabledProp: false,
+	globeEnabledProp: false,
 	state: '',
 	favorites: () => ({}),
 	favoriteCategories: () => ({}),
@@ -334,7 +340,8 @@ function resolveBaseStyleId(id?: string): BaseStyleId {
 
 const baseStyleId = ref<BaseStyleId>(resolveBaseStyleId(props.activeLayerIdProp))
 const activeStyle = computed(() => BaseStyles[baseStyleId.value])
-const terrainEnabled = ref(false)
+const terrainEnabled = ref(props.terrainEnabledProp)
+const globeEnabled = ref(props.globeEnabledProp)
 const showRouting = ref(false)
 
 watch(() => props.activeLayerIdProp, (id) => {
@@ -382,8 +389,34 @@ const initialBounds = computed<LngLatBoundsLike | undefined>(() => {
 })
 
 watch(() => mapInstance.isLoaded, (loaded) => {
-	if (loaded && initialBounds.value) {
-		mapInstance.map?.fitBounds(initialBounds.value, { animate: false })
+	if (!loaded) {
+		return
+	}
+	const map = mapInstance.map
+	if (!map) {
+		return
+	}
+	if (initialBounds.value) {
+		map.fitBounds(initialBounds.value, { animate: false })
+	}
+	if (globeEnabled.value) {
+		map.setProjection({ type: 'globe' })
+	}
+	if (terrainEnabled.value) {
+		// MglRasterDemSource registers its source asynchronously after the load event
+		const applyTerrain = () => map.setTerrain({ source: TERRAIN_SOURCE_ID, exaggeration: 1.5 })
+		if (map.getSource(TERRAIN_SOURCE_ID)) {
+			applyTerrain()
+		} else {
+			const onSourceData = (e: MapSourceDataEvent) => {
+				if (e.sourceId !== TERRAIN_SOURCE_ID) {
+					return
+				}
+				map.off('sourcedata', onSourceData)
+				applyTerrain()
+			}
+			map.on('sourcedata', onSourceData)
+		}
 	}
 })
 
@@ -509,13 +542,13 @@ function onMapContextMenu(wrapper: { event: MapMouseEvent }) {
 function toggleTerrain() {
 	terrainEnabled.value = !terrainEnabled.value
 	mapInstance.map?.setTerrain(terrainEnabled.value ? { source: TERRAIN_SOURCE_ID, exaggeration: 1.5 } : null)
+	optionsController.saveOptionValues({ terrainEnabled: terrainEnabled.value ? 'true' : 'false' })
 }
-
-const globeEnabled = ref(false)
 
 function toggleGlobe() {
 	globeEnabled.value = !globeEnabled.value
 	mapInstance.map?.setProjection({ type: globeEnabled.value ? 'globe' : 'mercator' })
+	optionsController.saveOptionValues({ globeEnabled: globeEnabled.value ? 'true' : 'false' })
 }
 
 /**

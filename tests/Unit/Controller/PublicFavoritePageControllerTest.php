@@ -32,6 +32,8 @@ use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\Files\IRootFolder;
 use OCP\IAppConfig;
+use OCP\IRequest;
+use OCP\ISession;
 use OCP\L10N\IFactory;
 use OCP\Security\ISecureRandom;
 use PHPUnit\Framework\TestCase;
@@ -70,8 +72,8 @@ class PublicFavoritePageControllerTest extends TestCase {
 			$container->get(IRootFolder::class)
 		);
 
-		$requestMock = $this->getMockBuilder('OCP\IRequest')->getMock();
-		$sessionMock = $this->getMockBuilder('OCP\ISession')->getMock();
+		$requestMock = $this->createMock(IRequest::class);
+		$sessionMock = $this->createMock(ISession::class);
 
 		$this->appConfig = $container->get(IAppConfig::class);
 

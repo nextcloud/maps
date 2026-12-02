@@ -106,6 +106,12 @@
 .maplibregl-map .maplibregl-ctrl-group button + button {
     border-top-color: var(--color-border-dark);
 }
+/* MapLibre hardcodes black attribution text for its default white pill; theme it for the
+   themed dark pill. Links get their color from core, plain text needs it here. */
+.maplibregl-map .maplibregl-ctrl-attrib,
+.maplibregl-map .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner {
+    color: var(--color-main-text);
+}
 /* Size the native navigation controls (zoom, tilt, geolocate) ourselves so their size
    does not depend on other apps' stylesheets, and so they align with the custom
    style-switch buttons. */

@@ -255,7 +255,7 @@ OC.L10N.register(
     "MapLibre settings" : "MapLibre-Einstellungen",
     "Set the URL and Basic Authorization of style.json for OpenStreetMap Vector Tiles with MapLibre-GL-JS." : "Die URL und die Basisautorisierung von style.json für OpenStreetMap Vector Tiles mit MapLibre-GL-JS festlegen.",
     "MapLibre Street style URL" : "MapLibre Street-Style-URL",
-    "Basic Authorization if required. Format is &quot;user:password&quot;" : "Basisautorisierung, falls erforderlich. Format ist &quot;Benutzer„Benutzer:Passwort&quot;",
+    "Basic Authorization if required. Format is &quot;user:password&quot;" : "Basisautorisierung, falls erforderlich. Format ist &quot;Benutzer\"Benutzer:Passwort&quot;",
     "support PMTiles protocol" : "PMTiles-Protokoll unterstützen",
     "My location" : "Meine Position",
     "Failed to load the file details" : "Die Dateidetails konnten nicht geladen werden",

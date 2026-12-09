@@ -72,7 +72,7 @@
 						@update:model-value="onTextFieldChange('maplibreStreetStyleURL', $event)" />
 
 					<NcTextField :model-value="settings.maplibreStreetStyleAuth"
-						:label="t('maps', 'Basic Authorization if required. Format is &quot;user:password&quot;')"
+						:label="basicAuthLabel"
 						@update:model-value="onTextFieldChange('maplibreStreetStyleAuth', $event)" />
 
 					<NcFormBoxSwitch :model-value="settings.maplibreStreetStylePmtiles"
@@ -94,6 +94,9 @@ import { NcFormBox, NcFormBoxSwitch, NcFormGroup, NcSettingsSection, NcTextField
 import { reactive } from 'vue'
 
 const settings = reactive(loadState('maps', 'adminSettings'))
+
+// Defined here because quotes cannot be used inside a template attribute
+const basicAuthLabel = t('maps', 'Basic Authorization if required. Format is "user:password"')
 
 /**
  * Persist a single routing setting and update the local state.

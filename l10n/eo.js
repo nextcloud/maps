@@ -47,6 +47,7 @@ OC.L10N.register(
     "Failed to save settings" : "Konservo de agordoj malsukcesis",
     "Phone" : "Telefono",
     "Not grouped" : "Ne grupigita",
+    "Select {photo}" : "Elekti {photo}",
     "Cinema" : "Kinejo",
     "right" : "dekstro",
     "left" : "maldekstro"

@@ -42,6 +42,7 @@ OC.L10N.register(
     "Destination" : "Destination",
     "Phone" : "Telefonnummer",
     "Not grouped" : "Ikkje gruppert",
+    "Select {photo}" : "Vel {photo}",
     "Bar" : "Stolpe"
 },
 "nplurals=2; plural=(n != 1);");

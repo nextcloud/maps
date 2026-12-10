@@ -23,6 +23,7 @@ OC.L10N.register(
     "Select all" : "Označi sve",
     "Quit" : "Napusti",
     "Cancel" : "Otkaži",
+    "Time" : "Vreme",
     "Date" : "Date",
     "Add" : "Dodaj",
     "Add to favorites" : "Add to favorites",
@@ -34,6 +35,7 @@ OC.L10N.register(
     "File" : "File",
     "Description" : "Opis",
     "Destination" : "Destination",
+    "Select {photo}" : "Izaberi {photo}",
     "Bar" : "Bar"
 },
 "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);");

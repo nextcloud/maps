@@ -239,6 +239,7 @@ OC.L10N.register(
     "Failed to delete favorite" : "Brisanje priljubljenih je spodletelo",
     "Metadata" : "Metapodatki",
     "Photo files" : "Slikovne datoteke",
+    "Select {photo}" : "Izberi {photo}",
     "Select folder" : "Izbor mape",
     "Restaurant" : "Restavracija",
     "Fast food" : "Hitra hrana",

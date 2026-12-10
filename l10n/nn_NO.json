@@ -40,6 +40,7 @@
     "Destination" : "Destination",
     "Phone" : "Telefonnummer",
     "Not grouped" : "Ikkje gruppert",
+    "Select {photo}" : "Vel {photo}",
     "Bar" : "Stolpe"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

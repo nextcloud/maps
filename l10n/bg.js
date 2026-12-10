@@ -252,6 +252,7 @@ OC.L10N.register(
     "Failed to delete favorite" : "Неуспешно изтриване на любимо",
     "Metadata" : "Метаданни",
     "Photo files" : "Файлове със снимки",
+    "Select {photo}" : "Избор на {photo}",
     "Select folder" : "Избор на папка",
     "Restaurant" : "Ресторант",
     "Fast food" : "Бързо хранене",

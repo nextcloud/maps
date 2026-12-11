@@ -142,7 +142,7 @@ OC.L10N.register(
     "_{selected} of %n suggestion selected_::_{selected} of %n suggestions selected_" : ["{selected} von %n Vorschlag ausgewählt","{selected} von %n Vorschlägen ausgewählt"],
     "_Save %n location_::_Save %n locations_" : ["%n Ort speichern","%n Orte speichern"],
     "Photo suggestions" : "Foto-Vorschläge",
-    "Track metadata" : "Metadata verfolgen",
+    "Track metadata" : "Track-Metadaten",
     "Distance" : "Entfernung",
     "Duration" : "Dauer",
     "Elevation gain" : "Höhengewinn",

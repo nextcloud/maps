@@ -212,6 +212,7 @@ OC.L10N.register(
     "Failed to delete favorite" : "Verwijderen favoriet mislukt",
     "Metadata" : "Metadata",
     "Photo files" : "Fotobestanden",
+    "Select {photo}" : "{photo} selecteren",
     "Select folder" : "Selecteer map",
     "Restaurant" : "Restaurant",
     "Fast food" : "Fastfood",

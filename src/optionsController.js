@@ -10,6 +10,8 @@ const optionsController = {
 	nbRouters: 0,
 	optionValues: [],
 	tileLayer: '',
+	terrainEnabled: false,
+	globeEnabled: false,
 	locControlEnabled: false,
 	photosEnabled: true,
 	contactsEnabled: true,
@@ -85,6 +87,13 @@ const optionsController = {
 
 		if ('tileLayer' in optionsValues) {
 			this.tileLayer = optionsValues.tileLayer
+		}
+
+		if ('terrainEnabled' in optionsValues && optionsValues.terrainEnabled === 'true') {
+			this.terrainEnabled = true
+		}
+		if ('globeEnabled' in optionsValues && optionsValues.globeEnabled === 'true') {
+			this.globeEnabled = true
 		}
 
 		// check if install scan was done

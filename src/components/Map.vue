@@ -11,6 +11,7 @@
 			:zoom="2"
 			:min-zoom="2"
 			:max-zoom="19"
+			:bounds="initialBounds"
 			@map:click="onMapClick"
 			@map:contextmenu="onMapContextMenu">
 			<MglRasterDemSource :source-id="TERRAIN_SOURCE_ID"
@@ -134,6 +135,12 @@
 						<TerrainIcon :size="18" />
 					</button>
 					<button type="button"
+						:class="{ active: globeEnabled }"
+						:title="t('maps', 'Globe')"
+						@click="toggleGlobe">
+						<GlobeModel :size="18" />
+					</button>
+					<button type="button"
 						:class="{ active: showRouting }"
 						:title="t('maps', 'Find directions')"
 						@click="showRouting = !showRouting">
@@ -157,7 +164,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LngLatBoundsLike, MapMouseEvent, Point } from 'maplibre-gl'
+import type { LngLatBoundsLike, MapMouseEvent, MapSourceDataEvent, Point } from 'maplibre-gl'
 import { Popup } from 'maplibre-gl'
 import { translate as t } from '@nextcloud/l10n'
 import { computed, ref, watch } from 'vue'
@@ -173,6 +180,7 @@ import {
 import 'maplibre-gl/dist/maplibre-gl.css'
 import 'vue-maplibre-gl/dist/vue-maplibre-gl.css'
 import Earth from 'vue-material-design-icons/Earth.vue'
+import GlobeModel from 'vue-material-design-icons/GlobeModel.vue'
 import Satellite from 'vue-material-design-icons/Satellite.vue'
 import TerrainIcon from 'vue-material-design-icons/Terrain.vue'
 import Directions from 'vue-material-design-icons/Directions.vue'
@@ -212,6 +220,10 @@ const props = withDefaults(defineProps<{
 	mapBoundsProp?: number[][]
 	/** The persisted base style choice - a BaseStyleId, or another stored tile layer id. */
 	activeLayerIdProp?: string
+	/** The persisted terrain toggle state. */
+	terrainEnabledProp?: boolean
+	/** The persisted globe toggle state. */
+	globeEnabledProp?: boolean
 	state?: string
 	favorites?: Record<string, Favorite>
 	favoriteCategories?: Record<string, FavoriteCategory>
@@ -244,6 +256,8 @@ const props = withDefaults(defineProps<{
 }>(), {
 	mapBoundsProp: () => [],
 	activeLayerIdProp: '',
+	terrainEnabledProp: false,
+	globeEnabledProp: false,
 	state: '',
 	favorites: () => ({}),
 	favoriteCategories: () => ({}),
@@ -327,7 +341,8 @@ function resolveBaseStyleId(id?: string): BaseStyleId {
 
 const baseStyleId = ref<BaseStyleId>(resolveBaseStyleId(props.activeLayerIdProp))
 const activeStyle = computed(() => BaseStyles[baseStyleId.value])
-const terrainEnabled = ref(false)
+const terrainEnabled = ref(props.terrainEnabledProp)
+const globeEnabled = ref(props.globeEnabledProp)
 const showRouting = ref(false)
 
 watch(() => props.activeLayerIdProp, (id) => {
@@ -374,10 +389,59 @@ const initialBounds = computed<LngLatBoundsLike | undefined>(() => {
 	return [[west, south], [east, north]]
 })
 
-watch(() => mapInstance.isLoaded, (loaded) => {
-	if (loaded && initialBounds.value) {
-		mapInstance.map?.fitBounds(initialBounds.value, { animate: false })
+// The map state's `map` property is set as soon as the MapLibre map object is created,
+// before the style loads: registering the handler here catches the first style.load, so
+// the globe is active from the first paint. Every style load resets the projection to the
+// style's own default (mercator) and drops the terrain, so the handler re-applies both.
+watch(() => mapInstance.map, (map) => {
+	if (!map) {
+		return
 	}
+	map.on('style.load', () => {
+		if (globeEnabled.value) {
+			map.setProjection({ type: 'globe' })
+		}
+		if (terrainEnabled.value) {
+			applyTerrain(map)
+		}
+	})
+})
+
+/**
+ * Terrain state is dropped by every style load, and the DEM source it depends on is
+ * re-registered asynchronously around the same time by MglRasterDemSource.
+ */
+function applyTerrain(map: NonNullable<typeof mapInstance.map>) {
+	const apply = () => map.setTerrain({ source: TERRAIN_SOURCE_ID, exaggeration: 1.5 })
+	if (map.getSource(TERRAIN_SOURCE_ID)) {
+		apply()
+	} else {
+		const onSourceData = (e: MapSourceDataEvent) => {
+			if (e.sourceId !== TERRAIN_SOURCE_ID) {
+				return
+			}
+			map.off('sourcedata', onSourceData)
+			apply()
+		}
+		map.on('sourcedata', onSourceData)
+	}
+}
+
+watch(() => mapInstance.isLoaded, (loaded) => {
+	if (!loaded) {
+		return
+	}
+	const map = mapInstance.map
+	if (!map) {
+		return
+	}
+	// remember the map position, same format as the pre-MapLibre port ('north;south;east;west')
+	map.on('moveend', () => {
+		const b = map.getBounds()
+		optionsController.saveOptionValues({
+			mapBounds: b.getNorth() + ';' + b.getSouth() + ';' + b.getEast() + ';' + b.getWest(),
+		})
+	})
 })
 
 // The source id of every layer that owns its own click handling for markers/lines, so a
@@ -502,6 +566,13 @@ function onMapContextMenu(wrapper: { event: MapMouseEvent }) {
 function toggleTerrain() {
 	terrainEnabled.value = !terrainEnabled.value
 	mapInstance.map?.setTerrain(terrainEnabled.value ? { source: TERRAIN_SOURCE_ID, exaggeration: 1.5 } : null)
+	optionsController.saveOptionValues({ terrainEnabled: terrainEnabled.value ? 'true' : 'false' })
+}
+
+function toggleGlobe() {
+	globeEnabled.value = !globeEnabled.value
+	mapInstance.map?.setProjection({ type: globeEnabled.value ? 'globe' : 'mercator' })
+	optionsController.saveOptionValues({ globeEnabled: globeEnabled.value ? 'true' : 'false' })
 }
 
 /**
@@ -639,20 +710,32 @@ defineExpose({ fitBounds, zoomOnTrack, zoomOnDevice, zoomOnPhotoSuggestion, disp
 	display: flex;
 	flex-direction: column;
 	background-color: var(--color-main-background);
+	// Match the control group's rounding and clip the button hover/active backgrounds to
+	// it: core's larger button radius would otherwise let the map show through at the
+	// corners when a button is highlighted
+	border-radius: var(--border-radius-small);
+	overflow: hidden;
 
+	// Same size as the native navigation controls (zoom, tilt, geolocate) so the
+	// stacked controls align; core's button margin and min-height would skew them.
+	// Square buttons like the native ones: the container's rounding clips them
 	button {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 29px;
-		height: 29px;
+		width: 40px;
+		height: 40px;
+		margin: 0;
 		border: 0;
+		border-radius: 0;
 		background-color: transparent;
 		color: var(--color-main-text);
 		cursor: pointer;
 
-		&.active {
-			background-color: var(--color-background-hover);
+		&.active,
+		&.active:hover {
+			background-color: var(--color-primary-element-light);
+			color: var(--color-primary-element-light-text);
 		}
 
 		&:hover {

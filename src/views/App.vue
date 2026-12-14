@@ -128,6 +128,8 @@
 				<Map
 					ref="map"
 					:active-layer-id-prop="activeLayerId"
+					:terrain-enabled-prop="terrainEnabled"
+					:globe-enabled-prop="globeEnabled"
 					:map-bounds-prop="mapBounds"
 					:search-data="searchData"
 					:routing-search-data="routingSearchData"
@@ -285,6 +287,8 @@ export default {
 			activeTab: null,
 		    // Map Options
 		    activeLayerId: optionsController.tileLayer,
+			terrainEnabled: optionsController.terrainEnabled,
+			globeEnabled: optionsController.globeEnabled,
 			mapBounds: optionsController.bounds,
 			optionValues: optionsController.optionValues,
 			sendPositionTimer: null,

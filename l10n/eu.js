@@ -171,6 +171,8 @@ OC.L10N.register(
     "By car with traffic (Mapbox)" : "Kotxez trafikoarekin (Mapbox)",
     "By car without traffic (Mapbox)" : "Kotxez trafiko gabe (Mapbox)",
     "By car (OSRM demo)" : "Kotxez (OSRM demo)",
+    "{hours} h {minutes} min" : "{hours} h {minutes} min",
+    "{minutes} min" : "{minutes} min",
     "Route {date}" : "Ibilbidea {data}",
     "Track {date}" : "Ibilbidea {data}",
     "Route exported to {path}." : "Ibilbidea {path}-ra esportatu da.",

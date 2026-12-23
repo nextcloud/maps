@@ -987,7 +987,7 @@ export default {
 					if (paths.length === 1) {
 						showSuccess(t('maps', '"{path}" successfully moved', { path: paths[0] }))
 					} else {
-						showSuccess(t('maps', '{nb} photos moved', { nb: paths.length }))
+						showSuccess(n('maps', '%n photo moved', '%n photos moved', paths.length))
 					}
 				}
 			}).catch((error) => {
@@ -2297,7 +2297,7 @@ export default {
 		importDevices(path) {
 			this.importingDevices = true
 			network.importDevices(path).then((response) => {
-				showSuccess(t('maps', '{nb} devices imported from {path}', { nb: response.data, path }))
+				showSuccess(n('maps', '%n device imported from {path}', '%n devices imported from {path}', response.data, { path }))
 				this.getDevices()
 			}).catch((error) => {
 				console.error(error)

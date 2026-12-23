@@ -29,7 +29,7 @@
 import type { MapGeoJSONFeature, MapMouseEvent } from 'maplibre-gl'
 import { Popup } from 'maplibre-gl'
 import { getDialogBuilder } from '@nextcloud/dialogs'
-import { translate as t } from '@nextcloud/l10n'
+import { translate as t, translatePlural as n } from '@nextcloud/l10n'
 import { basename } from '@nextcloud/paths'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { MglGeoJsonSource, MglSymbolLayer, useMap } from 'vue-maplibre-gl'
@@ -387,7 +387,7 @@ function onClusterContextMenu(event: MapMouseEvent & { features?: MapGeoJSONFeat
 				actionPopup?.remove()
 			} else if (action === 'reset') {
 				getDialogBuilder(t('maps', 'Remove geo data'))
-					.setText(t('maps', 'Are you sure you want to remove geo data of {nb} photos?', { nb: photoList.length }))
+					.setText(n('maps', 'Are you sure you want to remove geo data of %n photo?', 'Are you sure you want to remove geo data of %n photos?', photoList.length))
 					.addButton({ label: t('maps', 'Cancel'), callback: () => {} })
 					.addButton({
 						label: t('maps', 'Yes'),

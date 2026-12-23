@@ -1,7 +1,9 @@
 OC.L10N.register(
     "maps",
     {
+    "File not found" : "Fail tidak ditemui",
     "Personal" : "Peribadi",
+    "Contacts" : "Kenalan",
     "Export" : "Eksport",
     "Delete" : "Padam",
     "Favorites" : "Favorites",
@@ -13,9 +15,13 @@ OC.L10N.register(
     "Name" : "Nama",
     "Location" : "Lokasi",
     "Save" : "Simpan",
+    "Default" : "Lalai",
+    "Open folder" : "Buka folder",
     "Share" : "Kongsi",
     "Settings" : "Tetapan",
     "General" : "Umum",
+    "Favorite" : "Kegemaran",
+    "Select all" : "Pilih semua",
     "Quit" : "Berhenti",
     "Cancel" : "Batal",
     "Date" : "Date",
@@ -29,6 +35,7 @@ OC.L10N.register(
     "File" : "File",
     "Description" : "Keterangan",
     "Destination" : "Destination",
-    "Phone" : "Telefon"
+    "Phone" : "Telefon",
+    "School" : "Sekolah"
 },
 "nplurals=1; plural=0;");

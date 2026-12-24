@@ -249,6 +249,7 @@ OC.L10N.register(
     "Failed to delete favorite" : "Error al eliminar el favorito",
     "Metadata" : "Metadatos",
     "Photo files" : "Archivos de fotos",
+    "Select {photo}" : "Seleccionar {photo}",
     "Select folder" : "Seleccionar carpeta",
     "Restaurant" : "Restaurante",
     "Fast food" : "Comida rápida",

@@ -128,6 +128,7 @@ OC.L10N.register(
     "Failed to delete favorite" : "Mistókst að eyða eftirlæti",
     "Metadata" : "Lýsigögn",
     "Photo files" : "Myndskrár",
+    "Select {photo}" : "Velja {photo}",
     "Select folder" : "Veldu möppu",
     "Restaurant" : "Veitingastaður",
     "Fast food" : "Skyndibitastaður",

@@ -240,6 +240,7 @@ OC.L10N.register(
     "Failed to delete favorite" : "Неуспешно бришење на омилено место",
     "Metadata" : "Метаподатоци",
     "Photo files" : "Фотографии",
+    "Select {photo}" : "Избери {photo}",
     "Restaurant" : "Ресторан",
     "Fast food" : "Брза храна",
     "Bar" : "Бар",

@@ -40,6 +40,7 @@ OC.L10N.register(
     "Destination" : "Destination",
     "Failed to save settings" : "Späichere vun den Astellunge feelgeschloen",
     "Phone" : "Telefon",
+    "Select {photo}" : "{photo} auswielen",
     "Restaurant" : "Restauranten",
     "right" : "riets",
     "left" : "lénks"

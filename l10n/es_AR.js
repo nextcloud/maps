@@ -44,6 +44,7 @@ OC.L10N.register(
     "Destination" : "Destino",
     "Phone" : "Teléfono fijo",
     "Not grouped" : "No agrupado",
+    "Select {photo}" : "Seleccionar {photo}",
     "Bar" : "Barra",
     "right" : "derecha",
     "left" : "izquierda"

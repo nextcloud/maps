@@ -22,6 +22,7 @@ OC.L10N.register(
     "Favorite" : "Favorit",
     "Select all" : "Označi sve",
     "Cancel" : "Otkaži",
+    "Time" : "Vrijeme",
     "Date" : "Date",
     "Add" : "Dodaj",
     "Add to favorites" : "Add to favorites",
@@ -35,6 +36,7 @@ OC.L10N.register(
     "Destination" : "Destination",
     "Phone" : "Telefon",
     "Not grouped" : "Nije grupirano",
+    "Select {photo}" : "Odaberi {photo}",
     "Bar" : "Stupac"
 },
 "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);");

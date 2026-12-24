@@ -39,6 +39,7 @@ OC.L10N.register(
     "Destination" : "Destination",
     "Phone" : "Ffôn",
     "Not grouped" : "Heb ei grwpio",
+    "Select {photo}" : "Dewis {photo}",
     "Cinema" : "Sinema",
     "Hospital" : "Ysbyty",
     "Dentist" : "Deintydd"

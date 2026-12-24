@@ -148,6 +148,7 @@ OC.L10N.register(
     "Failed to delete favorite" : "お気に入りを削除できませんでした。",
     "Metadata" : "メタデータ",
     "Photo files" : "写真ファイル",
+    "Select {photo}" : "{photo} を選択",
     "Select folder" : "フォルダーを選択",
     "Restaurant" : "飲食店",
     "Fast food" : "ファストフード",

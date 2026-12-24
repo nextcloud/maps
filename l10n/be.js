@@ -67,6 +67,7 @@ OC.L10N.register(
     "Computer" : "Камп'ютар",
     "Unknown device type" : "Невядомы тып прылады",
     "Metadata" : "Метаданыя",
+    "Select {photo}" : "Выбраць {photo}",
     "Select folder" : "Выберыце папку",
     "Restaurant" : "Рэстаран",
     "Fast food" : "Фастфуд",

@@ -103,6 +103,7 @@ OC.L10N.register(
     "Failed to import devices" : "Nun se puen importar los preseos",
     "Failed to import favorites" : "Nun se puen importar los favoritos",
     "Metadata" : "Metadatos",
+    "Select {photo}" : "Seleicionar «{photo}»",
     "Restaurant" : "Restorán",
     "Bar" : "Barra",
     "Supermarket" : "Supermercáu",

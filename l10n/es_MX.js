@@ -51,6 +51,7 @@ OC.L10N.register(
     "Phone" : "Teléfono fijo",
     "Not grouped" : "No agrupado",
     "Photo files" : "Archivos de fotos",
+    "Select {photo}" : "Seleccionar {photo}",
     "Select folder" : "Seleccionar carpeta",
     "Bar" : "Barra",
     "right" : "derecha",

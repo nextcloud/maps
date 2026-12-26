@@ -140,6 +140,7 @@ OC.L10N.register(
     "Failed to delete favorite" : "מחיקת המועדף נכשלה",
     "Metadata" : "נתוני על",
     "Photo files" : "קובצי תמונה",
+    "Select {photo}" : "בחירת {photo}",
     "Select folder" : "בחירת תיקייה",
     "Restaurant" : "מסעדה",
     "Fast food" : "מזון מהיר",

@@ -19,6 +19,7 @@ OC.L10N.register(
     "Favorite" : "पसंदीदा",
     "Select all" : "सभी चुनें",
     "Cancel" : "Cancel",
+    "Time" : "समय",
     "Date" : "तिथि",
     "Add" : "जोड़ें",
     "Add to favorites" : "पसंदीदा में जोड़ें",
@@ -28,6 +29,7 @@ OC.L10N.register(
     "Search" : "खोजें",
     "File" : "फ़ाइल",
     "Description" : "विवरण",
+    "Select {photo}" : "{photo} चुनें",
     "School" : "स्कूल"
 },
 "nplurals=2; plural=(n != 1);");

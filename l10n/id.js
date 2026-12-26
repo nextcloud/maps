@@ -64,6 +64,7 @@ OC.L10N.register(
     "Phone" : "Telpon",
     "Not grouped" : "Tidak dikelompokkan",
     "Metadata" : "Metadata",
+    "Select {photo}" : "Pilih {photo}",
     "Select folder" : "Pilih folder",
     "Restaurant" : "Restoran",
     "Bar" : "Batang",

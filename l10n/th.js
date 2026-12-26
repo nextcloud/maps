@@ -61,6 +61,7 @@ OC.L10N.register(
     "Failed to save settings" : "ไม่สามารถบันทึกการตั้งค่าได้",
     "Phone" : "โทรศัพท์",
     "Not grouped" : "ไม่ถูกจัดกลุ่ม",
+    "Select {photo}" : "เลือก {photo}",
     "right" : "ขวา",
     "left" : "ซ้าย"
 },

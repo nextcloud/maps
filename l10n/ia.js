@@ -37,6 +37,7 @@ OC.L10N.register(
     "Destination" : "Destination",
     "Phone" : "Phono",
     "Not grouped" : "Non gruppate",
+    "Select {photo}" : "Selige {photo}",
     "right" : "dextere",
     "left" : "sinistre"
 },

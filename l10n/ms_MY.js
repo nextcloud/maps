@@ -24,6 +24,7 @@ OC.L10N.register(
     "Select all" : "Pilih semua",
     "Quit" : "Berhenti",
     "Cancel" : "Batal",
+    "Time" : "Masa",
     "Date" : "Date",
     "Add" : "Tambah",
     "Add to favorites" : "Add to favorites",
@@ -36,6 +37,7 @@ OC.L10N.register(
     "Description" : "Keterangan",
     "Destination" : "Destination",
     "Phone" : "Telefon",
+    "Select {photo}" : "Pilih {photo}",
     "School" : "Sekolah"
 },
 "nplurals=1; plural=0;");

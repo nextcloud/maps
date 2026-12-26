@@ -191,6 +191,7 @@ OC.L10N.register(
     "Failed to delete favorite" : "즐겨찾기 삭제 실패",
     "Metadata" : "메타데이터",
     "Photo files" : "자신파일",
+    "Select {photo}" : "{photo} 선택",
     "Select folder" : "폴더 선택",
     "Restaurant" : "식당",
     "Fast food" : "패스트푸드",

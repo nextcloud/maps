@@ -40,6 +40,7 @@ OC.L10N.register(
     "My location" : "My ligging",
     "Phone" : "Foon",
     "Not grouped" : "Nie gegroepeer",
+    "Select {photo}" : "Kies {photo}",
     "right" : "regs",
     "left" : "links"
 },

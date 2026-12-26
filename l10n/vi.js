@@ -49,6 +49,7 @@ OC.L10N.register(
     "Phone" : "Điện thoại",
     "Not grouped" : "Không  nhóm",
     "Metadata" : "Metadata",
+    "Select {photo}" : "Chọn {photo}",
     "Bar" : "Thanh",
     "Cinema" : "Rạp chiếu phim",
     "Hospital" : "Bệnh viện",

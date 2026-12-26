@@ -159,7 +159,7 @@ class FavoritesService {
 				'lng' => $qb->createNamedParameter($lng, IQueryBuilder::PARAM_STR),
 				'category' => $qb->createNamedParameter($category, IQueryBuilder::PARAM_STR),
 				'comment' => $qb->createNamedParameter($comment, IQueryBuilder::PARAM_STR),
-				'extensions' => $qb->createNamedParameter($extensions, IQueryBuilder::PARAM_STR)
+				'extensions' => $qb->createNamedParameter($this->encodeExtensions($extensions), IQueryBuilder::PARAM_STR)
 			]);
 		$qb->executeStatement();
 		return $qb->getLastInsertId();
@@ -202,7 +202,7 @@ class FavoritesService {
 					$values['comment'] = $qb->createNamedParameter($fav['comment'], IQueryBuilder::PARAM_STR);
 				}
 				if (isset($fav['extensions']) && $fav['extensions'] !== '') {
-					$values['extensions'] = $qb->createNamedParameter($fav['extensions'], IQueryBuilder::PARAM_STR);
+					$values['extensions'] = $qb->createNamedParameter($this->encodeExtensions($fav['extensions']), IQueryBuilder::PARAM_STR);
 				}
 
 				$qb->values($values);
@@ -248,7 +248,7 @@ class FavoritesService {
 			$qb->set('comment', $qb->createNamedParameter($comment, IQueryBuilder::PARAM_STR));
 		}
 		if ($extensions !== null) {
-			$qb->set('extensions', $qb->createNamedParameter($extensions, IQueryBuilder::PARAM_STR));
+			$qb->set('extensions', $qb->createNamedParameter($this->encodeExtensions($extensions), IQueryBuilder::PARAM_STR));
 		}
 		$qb->where(
 			$qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT))
@@ -924,5 +924,16 @@ class FavoritesService {
 			'nbImported' => $this->nbImported,
 			'linesFound' => $this->linesFound
 		];
+	}
+
+	/**
+	 * Extensions are stored as a string. Clients of the favorites API may send
+	 * them as a JSON object, which is encoded so it is stored as JSON.
+	 */
+	private function encodeExtensions(mixed $extensions): mixed {
+		if (is_array($extensions)) {
+			return json_encode($extensions, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+		}
+		return $extensions;
 	}
 }

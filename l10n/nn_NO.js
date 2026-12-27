@@ -43,6 +43,8 @@ OC.L10N.register(
     "Phone" : "Telefonnummer",
     "Not grouped" : "Ikkje gruppert",
     "Select {photo}" : "Vel {photo}",
-    "Bar" : "Stolpe"
+    "Bar" : "Stolpe",
+    "Library" : "Bibliotek",
+    "School" : "Skule"
 },
 "nplurals=2; plural=(n != 1);");

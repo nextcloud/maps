@@ -51,6 +51,8 @@ OC.L10N.register(
     "Metadata" : "Metadata",
     "Select {photo}" : "Chọn {photo}",
     "Bar" : "Thanh",
+    "Library" : "Thư viện",
+    "School" : "Trường học",
     "Cinema" : "Rạp chiếu phim",
     "Hospital" : "Bệnh viện",
     "Dentist" : "Nha sĩ",

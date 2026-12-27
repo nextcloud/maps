@@ -57,6 +57,8 @@
     "Select folder" : "Chagua folda",
     "Restaurant" : "Restaurant",
     "Bar" : "Bar",
+    "Library" : "Maktaba",
+    "School" : "Shule",
     "right" : "kulia",
     "left" : "kushoto"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"

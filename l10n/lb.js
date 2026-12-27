@@ -42,6 +42,8 @@ OC.L10N.register(
     "Phone" : "Telefon",
     "Select {photo}" : "{photo} auswielen",
     "Restaurant" : "Restauranten",
+    "Library" : "Bibliothéik",
+    "School" : "Schoul",
     "right" : "riets",
     "left" : "lénks"
 },

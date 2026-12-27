@@ -30,6 +30,7 @@ OC.L10N.register(
     "File" : "फ़ाइल",
     "Description" : "विवरण",
     "Select {photo}" : "{photo} चुनें",
+    "Library" : "लाइब्रेरी",
     "School" : "स्कूल"
 },
 "nplurals=2; plural=(n != 1);");

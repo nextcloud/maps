@@ -47,6 +47,8 @@ OC.L10N.register(
     "Not grouped" : "I pagrupuar",
     "Select {photo}" : "Përzgjidh {photo}",
     "Bar" : "Shtyllë",
+    "Library" : "Biblioteka",
+    "School" : "Shkollë",
     "right" : "djathtas",
     "left" : "majtas"
 },

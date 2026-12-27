@@ -57,6 +57,7 @@ OC.L10N.register(
     "Not grouped" : "–ë–∞–≥—Ç –æ—Ä–æ–æ–≥“Ø–π",
     "Metadata" : "Мета өгөгдөл",
     "Select {photo}" : "{photo} сонгох",
+    "Library" : "Сан",
     "School" : "Сургууль",
     "right" : "–±–∞—Ä—É—É–Ω",
     "left" : "–∑“Ø“Ø–Ω"

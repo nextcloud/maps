@@ -46,6 +46,8 @@ OC.L10N.register(
     "Not grouped" : "No agrupado",
     "Select {photo}" : "Seleccionar {photo}",
     "Bar" : "Barra",
+    "Library" : "Biblioteca",
+    "School" : "Escuela",
     "right" : "derecha",
     "left" : "izquierda"
 },

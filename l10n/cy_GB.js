@@ -40,6 +40,8 @@ OC.L10N.register(
     "Phone" : "Ffôn",
     "Not grouped" : "Heb ei grwpio",
     "Select {photo}" : "Dewis {photo}",
+    "Library" : "Llyfrgell",
+    "School" : "Ysgol",
     "Cinema" : "Sinema",
     "Hospital" : "Ysbyty",
     "Dentist" : "Deintydd"

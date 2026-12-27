@@ -38,6 +38,7 @@ OC.L10N.register(
     "Destination" : "Destination",
     "Phone" : "Telefon",
     "Select {photo}" : "Pilih {photo}",
+    "Library" : "Pustaka",
     "School" : "Sekolah"
 },
 "nplurals=1; plural=0;");

@@ -37,6 +37,8 @@ OC.L10N.register(
     "Phone" : "Telefon",
     "Not grouped" : "Nije grupirano",
     "Select {photo}" : "Odaberi {photo}",
-    "Bar" : "Stupac"
+    "Bar" : "Stupac",
+    "Library" : "Biblioteka",
+    "School" : "Škola"
 },
 "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);");

@@ -38,6 +38,8 @@ OC.L10N.register(
     "Phone" : "Phono",
     "Not grouped" : "Non gruppate",
     "Select {photo}" : "Selige {photo}",
+    "Library" : "Bibliotheca",
+    "School" : "Schola",
     "right" : "dextere",
     "left" : "sinistre"
 },

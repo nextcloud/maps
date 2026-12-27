@@ -45,6 +45,8 @@ OC.L10N.register(
     "Phone" : "Teléfono fijo",
     "Not grouped" : "No agrupado",
     "Select {photo}" : "Seleccionar {photo}",
+    "Library" : "Biblioteca",
+    "School" : "Escuela",
     "right" : "derecha",
     "left" : "izquierda"
 },

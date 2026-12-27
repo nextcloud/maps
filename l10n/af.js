@@ -41,6 +41,8 @@ OC.L10N.register(
     "Phone" : "Foon",
     "Not grouped" : "Nie gegroepeer",
     "Select {photo}" : "Kies {photo}",
+    "Library" : "Biblioteek",
+    "School" : "Skool",
     "right" : "regs",
     "left" : "links"
 },

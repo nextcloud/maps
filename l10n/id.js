@@ -68,6 +68,7 @@ OC.L10N.register(
     "Select folder" : "Pilih folder",
     "Restaurant" : "Restoran",
     "Bar" : "Batang",
+    "Library" : "Pustaka",
     "School" : "Sekolah",
     "right" : "kanan",
     "left" : "kiri"

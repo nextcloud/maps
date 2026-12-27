@@ -54,6 +54,8 @@ OC.L10N.register(
     "Select {photo}" : "Seleccionar {photo}",
     "Select folder" : "Seleccionar carpeta",
     "Bar" : "Barra",
+    "Library" : "Biblioteca",
+    "School" : "Escuela",
     "right" : "derecha",
     "left" : "izquierda",
     "Take the {exitStr} exit in the roundabout" : "Tome la {exitStr} salida en la glorieta"

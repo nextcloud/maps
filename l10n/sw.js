@@ -59,6 +59,8 @@ OC.L10N.register(
     "Select folder" : "Chagua folda",
     "Restaurant" : "Restaurant",
     "Bar" : "Bar",
+    "Library" : "Maktaba",
+    "School" : "Shule",
     "right" : "kulia",
     "left" : "kushoto"
 },

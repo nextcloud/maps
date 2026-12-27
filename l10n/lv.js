@@ -60,6 +60,8 @@ OC.L10N.register(
     "Photo files" : "Fotoattēlu datnes",
     "Select {photo}" : "Atlasīt {photo}",
     "Bar" : "Josla",
+    "Library" : "Bibliotēka",
+    "School" : "Skola",
     "Cinema" : "Kino",
     "Hospital" : "Slimnīca",
     "Dentist" : "Zobārsts",

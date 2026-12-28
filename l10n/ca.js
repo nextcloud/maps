@@ -58,7 +58,7 @@ OC.L10N.register(
     "Delete share link" : "Suprimeix l'enllaç de compartició",
     "Create share link" : "Crea un enllaç de compartició",
     "Copied!" : "S'ha copiat!",
-    "Copy share link" : "Copia l'enllaç per compartir",
+    "Copy share link" : "Copia l'enllaç de compartició",
     "Leave share" : "Abandona la compartició",
     "Photos" : "Fotos",
     "Disable photo drag" : "Desactiva l'arrossegament de fotos",

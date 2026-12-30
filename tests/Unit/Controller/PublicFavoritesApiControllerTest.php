@@ -30,6 +30,8 @@ use OCA\Maps\DB\FavoriteShareMapper;
 use OCA\Maps\Service\FavoritesService;
 use OCP\AppFramework\Http;
 use OCP\Files\IRootFolder;
+use OCP\IRequest;
+use OCP\ISession;
 use OCP\L10N\IFactory;
 use OCP\Security\ISecureRandom;
 use PHPUnit\Framework\TestCase;
@@ -48,8 +50,8 @@ class PublicFavoritesApiControllerTest extends TestCase {
 
 		$appName = $container->get('AppName');
 
-		$requestMock = $this->getMockBuilder('OCP\IRequest')->getMock();
-		$sessionMock = $this->getMockBuilder('OCP\ISession')->getMock();
+		$requestMock = $this->createMock(IRequest::class);
+		$sessionMock = $this->createMock(ISession::class);
 
 		$this->favoritesService = new FavoritesService(
 			$container->get(\Psr\Log\LoggerInterface::class),

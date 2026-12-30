@@ -76,8 +76,11 @@
 .maplibregl-map .maplibregl-popup-anchor-right .maplibregl-popup-tip {
     border-left-color: var(--color-main-background);
 }
-.maplibregl-ctrl-group {
+/* MapLibre's stylesheet is bundled after this one and paints the control groups white;
+   the .maplibregl-map prefix wins the cascade and themes them with Nextcloud variables. */
+.maplibregl-map .maplibregl-ctrl-group {
     background-color: var(--color-main-background);
+    border-radius: var(--border-radius-small);
 }
 .maplibregl-ctrl-group button, .maplibregl-ctrl-group button:hover {
     background-color: var(--color-main-background);
@@ -86,6 +89,41 @@
 }
 .maplibregl-ctrl-group button:hover {
   background-color: var(--color-background-darker);
+}
+/* MapLibre's built-in control icons (zoom, compass, geolocate) are hardcoded dark SVGs
+   designed for light maps; invert them in the dark theme so they stay visible. The blue
+   and red geolocation state icons carry meaning, so they are not inverted. */
+.maplibregl-map .maplibregl-ctrl .maplibregl-ctrl-icon {
+    filter: var(--background-invert-if-dark);
+}
+.maplibregl-map .maplibregl-ctrl-geolocate-active .maplibregl-ctrl-icon,
+.maplibregl-map .maplibregl-ctrl-geolocate-active-error .maplibregl-ctrl-icon,
+.maplibregl-map .maplibregl-ctrl-geolocate-background .maplibregl-ctrl-icon,
+.maplibregl-map .maplibregl-ctrl-geolocate-background-error .maplibregl-ctrl-icon {
+    filter: none;
+}
+/* MapLibre separates the stacked buttons with a hardcoded light line; follow the theme */
+.maplibregl-map .maplibregl-ctrl-group button + button {
+    border-top-color: var(--color-border-dark);
+}
+/* MapLibre hardcodes black attribution text for its default white pill; theme it for the
+   themed dark pill. Links get their color from core, plain text needs it here. */
+.maplibregl-map .maplibregl-ctrl-attrib,
+.maplibregl-map .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner {
+    color: var(--color-main-text);
+}
+/* Size the native navigation controls (zoom, tilt, geolocate) ourselves so their size
+   does not depend on other apps' stylesheets, and so they align with the custom
+   style-switch buttons. */
+.maplibregl-map .maplibregl-ctrl-group:has(> button > .maplibregl-ctrl-icon) button {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+}
+/* Core restyles plain buttons on hover with a light border (its selector outranks any
+   normal override), keep the control buttons' hover to the subtle background change */
+.maplibregl-map .maplibregl-ctrl-group button:hover {
+    border-color: transparent !important;
 }
 .maplibregl-popup-content h2, .maplibregl-popup-content h3 {
     margin-bottom: 0px;

@@ -3,6 +3,6 @@
 		"rector/rector": "^2.0"
 	},
 	"require": {
-		"nextcloud/rector": "^0.5.1"
+		"nextcloud/rector": "^0.6.0"
 	}
 }
